@@ -1,0 +1,104 @@
+# API Specification Template
+
+**Version**: 1.0.0
+**Status**: Draft | Review | Approved | Deprecated
+**Last Updated**: YYYY-MM-DD
+
+## Overview
+
+Brief description of the API endpoint or service.
+
+## Base URL
+
+```
+Production: https://api.localclaw.com/v1
+Staging: https://staging-api.localclaw.com/v1
+Development: http://localhost:3000/v1
+```
+
+## Authentication
+
+Describe authentication method (API Key, OAuth, JWT, etc.)
+
+```typescript
+// Authentication header example
+Authorization: Bearer <token>
+x-api-key: <api-key>
+```
+
+## Endpoints
+
+### POST /resource
+
+**Description**: What this endpoint does
+
+**Request**:
+
+```typescript
+interface RequestBody {
+  // Request parameters
+  id: string;
+  name: string;
+  options?: {
+    key: value;
+  };
+}
+```
+
+**Response**: `200 OK`
+
+```typescript
+interface ResponseBody {
+  success: true;
+  data: {
+    // Response data structure
+  };
+}
+```
+
+**Error Responses**:
+
+| Status | Code | Description |
+|--------|------|-------------|
+| 400 | INVALID_REQUEST | Invalid request parameters |
+| 401 | UNAUTHORIZED | Authentication required |
+| 404 | NOT_FOUND | Resource not found |
+| 500 | INTERNAL_ERROR | Server error |
+
+**Example**:
+
+```bash
+curl -X POST https://api.localclaw.com/v1/resource \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer <token>" \
+  -d '{
+    "id": "123",
+    "name": "Example"
+  }'
+```
+
+## Data Models
+
+### ResourceModel
+
+```typescript
+interface ResourceModel {
+  id: string;
+  name: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+```
+
+## Rate Limiting
+
+| Plan | Requests | Time Window |
+|------|----------|-------------|
+| Free | 100 | 1 hour |
+| Pro | 1000 | 1 hour |
+| Enterprise | Unlimited | - |
+
+## Changelog
+
+### Version 1.0.0 (YYYY-MM-DD)
+- Initial release

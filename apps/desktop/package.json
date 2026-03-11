@@ -1,0 +1,96 @@
+{
+  "name": "@localclaw/desktop",
+  "version": "0.1.0",
+  "description": "LocalClaw Desktop Application",
+  "author": "LocalClaw Team <support@localclaw.com>",
+  "main": "dist/main/index.js",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:main && npm run build:preload && npm run build:renderer",
+    "build:main": "tsc --project tsconfig.json",
+    "build:preload": "tsc --project src/preload",
+    "build:renderer": "vite build",
+    "preview": "vite preview",
+    "package": "electron-builder",
+    "package:mac": "npm run build && electron-builder --mac",
+    "package:win": "npm run build && electron-builder --win",
+    "package:linux": "npm run build && electron-builder --linux",
+    "package:all": "npm run build && electron-builder -mwl"
+  },
+  "dependencies": {
+    "@localclaw/gateway": "*",
+    "@localclaw/models": "*",
+    "@localclaw/skills": "*",
+    "@localclaw/types": "*",
+    "@localclaw/ui": "*",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.22.0",
+    "zustand": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.55",
+    "@types/react-dom": "^18.2.19",
+    "@vitejs/plugin-react": "^4.2.1",
+    "7zip-bin": "^5.2.0",
+    "autoprefixer": "^10.4.17",
+    "electron": "29.4.6",
+    "electron-builder": "^24.13.3",
+    "electron-packager": "^17.1.2",
+    "postcss": "^8.4.35",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5.3.3",
+    "vite": "^5.1.4",
+    "vite-plugin-electron": "^0.28.4"
+  },
+  "build": {
+    "appId": "com.localclaw.app",
+    "productName": "LocalClaw",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "main": "dist/main/main/index.js"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.productivity"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Utility"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

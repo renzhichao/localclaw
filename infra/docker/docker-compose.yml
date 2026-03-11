@@ -1,0 +1,105 @@
+version: '3.8'
+
+services:
+  # Gateway Service
+  gateway:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile
+    container_name: localclaw-gateway
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - GLM_API_KEY=${GLM_API_KEY}
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+      - MINIMAX_API_KEY=${MINIMAX_API_KEY}
+    volumes:
+      - gateway-data:/app/data
+      - gateway-logs:/app/logs
+    restart: unless-stopped
+    networks:
+      - localclaw-network
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3001/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # API Service (optional)
+  api:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.api
+    container_name: localclaw-api
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DATABASE_URL=${DATABASE_URL}
+      - REDIS_URL=${REDIS_URL}
+    depends_on:
+      - postgres
+      - redis
+    restart: unless-stopped
+    networks:
+      - localclaw-network
+
+  # PostgreSQL Database (optional)
+  postgres:
+    image: postgres:15-alpine
+    container_name: localclaw-postgres
+    environment:
+      - POSTGRES_DB=localclaw
+      - POSTGRES_USER=localclaw
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-localclaw}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    restart: unless-stopped
+    networks:
+      - localclaw-network
+
+  # Redis Cache (optional)
+  redis:
+    image: redis:7-alpine
+    container_name: localclaw-redis
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+    networks:
+      - localclaw-network
+
+  # Nginx Reverse Proxy (optional)
+  nginx:
+    image: nginx:alpine
+    container_name: localclaw-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - gateway
+      - api
+    restart: unless-stopped
+    networks:
+      - localclaw-network
+
+volumes:
+  gateway-data:
+    driver: local
+  gateway-logs:
+    driver: local
+  postgres-data:
+    driver: local
+  redis-data:
+    driver: local
+
+networks:
+  localclaw-network:
+    driver: bridge

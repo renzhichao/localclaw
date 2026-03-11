@@ -1,0 +1,73 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+build/
+out/
+.next/
+.turbo/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# Testing
+coverage/
+.nyc_output/
+
+# Misc
+.cache/
+.temp/
+tmp/
+*.tsbuildinfo
+
+# Electron
+*.dmg
+*.exe
+*.deb
+*.rpm
+*.zip
+
+# Skills
+packages/skills/community/
+packages/skills/custom/
+
+# User data
+Data/
+userdata/
+# Packaged applications
+apps/desktop/release/
+*.zip
+*.dmg
+*.exe
+*.AppImage

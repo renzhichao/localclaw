@@ -1,0 +1,27 @@
+{
+  "name": "@localclaw/gateway",
+  "version": "0.1.0",
+  "description": "OpenClaw Gateway wrapper and process manager",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "private": true,
+  "scripts": {
+    "dev": "tsc --watch",
+    "build": "tsc",
+    "test": "vitest",
+    "lint": "eslint src/**/*.ts"
+  },
+  "dependencies": {
+    "@localclaw/types": "*",
+    "node-fetch": "^3.3.2",
+    "ws": "^8.16.0",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.20",
+    "@types/uuid": "^9.0.8",
+    "@types/ws": "^8.5.10",
+    "typescript": "^5.3.3",
+    "vitest": "^1.3.1"
+  }
+}
